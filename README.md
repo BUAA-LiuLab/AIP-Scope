@@ -1,4 +1,4 @@
-# AIP-Scope
+# AIP-Scope 1.0
 
 **An integrated Windows workspace for mass-spectrometry data assessment, DIA-PASEF isolation-window evaluation, and precursor re-identification.**
 
@@ -21,50 +21,54 @@ This repository is intended for distributing the packaged Windows applications a
 | Component | Interface | Analysis Core |
 | --- | --- | --- |
 | AIP-Scope | 1.4.0 | — |
-| AIP-MSRefine | 0.1.2 | 0.1.2 |
+| AIP-MSRefine | 0.1.3 | 0.1.2 |
 | AIP-WES | 0.5.7 | 0.5.1-ref2 |
-| AIP-reID | 0.2.3 | 0.2.2 |
+| AIP-reID | 0.2.4 | 0.2.5 |
 
 Check the release notes for the versions included in the package you download.
 
 ## System requirements
 
 - **Windows x64.** Windows 10 or 11 is recommended. The launcher uses .NET Framework 4.5 or later.
-- **The complete extracted application folder.** The packaged modules include their Python and scientific runtimes; a separate Python installation is not required.
+- **The complete installed application folder.** The packaged modules include their Python and scientific runtimes; a separate Python installation is not required.
 - **Writable local storage with sufficient free space.** RAW extraction, spectral-library prediction, and searches create intermediate files. Storage and memory requirements depend on the dataset.
-- **For new AIP-reID searches:** a complete **DIA-NN 2.3.2** installation, including its required vendor dependencies. Obtain DIA-NN from its [official project](https://github.com/vdemichev/DiaNN). Select `diann.exe` in AIP-reID; keep the installation's `timsdata.dll` and contaminant FASTA available.
+- **For new AIP-reID searches:** a complete **DIA-NN 2.0 or newer** installation, including its required vendor dependencies. Obtain DIA-NN from its [official project](https://github.com/vdemichev/DiaNN). Select `diann.exe` in AIP-reID; keep the installation's `timsdata.dll` and contaminant FASTA available.
 - **For GPU inference:** a compatible NVIDIA GPU and driver. CPU inference is also supported; select the device in AIP-reID settings.
 - **For optional Results Q&A:** an OpenAI-compatible model service configured with your own connection details. This service is not required to run the analysis modules or view saved results.
 
 The current desktop data workflows support Bruker DIA-PASEF acquisitions. AIP-WES requires a fixed, repeating window scheme. Check the module instructions before using other acquisition types or report formats.
 
-## Download and launch
+## Download and install
 
-1. Open [Releases](https://github.com/BUAA-LiuLab/AIP-Scope/releases) and select the Windows application package. Follow that release's download and extraction instructions. If a package is supplied in numbered archive parts, download every part into the same folder before extraction.
-2. Extract the complete package to a writable local directory, such as `C:\AIP\`.
-3. Keep the module folders and their runtime resources together, including `_internal`, `_gui_internal`, model files, and profiles where present. Copying an executable by itself is insufficient.
-4. Double-click **`AIP-Scope.exe`**.
-5. Select **Launch module** for AIP-MSRefine, AIP-WES, or AIP-reID. Each module opens in its own window.
+1. Open [Software releases](https://github.com/BUAA-LiuLab/AIP-Scope/releases) and download **`AIP-Scope_Setup_v1.0.exe`**. Select the installer asset; GitHub's automatically generated source-code archives contain repository files.
+2. Optionally compare its SHA-256 checksum with `SHA256SUMS.txt`, then run the installer.
+3. Follow the setup wizard. The default per-user location is `%LOCALAPPDATA%\Programs\AIP-Scope`; administrator privileges are not required. Setup creates a Start Menu entry; optionally select a desktop shortcut.
+4. Launch **AIP-Scope** from the Start Menu or desktop shortcut. Select **Launch module** to open AIP-MSRefine, AIP-WES, or AIP-reID.
+5. To remove the program, use Windows **Settings → Apps → Installed apps → AIP-Scope → Uninstall**, or the bundled uninstaller. Keep your analysis data and results in a separate working directory.
 
-The relevant application layout is:
+Installation includes all three modules and the required CPU/GPU runtime resources. A separate Python installation is not required. AIP-reID searches require a separate complete DIA-NN 2.0 or newer installation. Keep the installed module folders, models, profiles and runtime files together.
+
+### Demo data
+
+Download the three module demo datasets from **iProX**: [https://www.iprox.cn/](https://www.iprox.cn/). **Project/accession number: ______. Dataset download link: ______.** These fields will be filled after data deposition. The software and demo-data downloads are separate.
+
+The updated user guide begins each module workflow with its corresponding demo. Extract the complete demo folders, keep their original data, identification results, parameters and example outputs together, and update local paths after loading a parameter file. The reID demo uses RAW data and FASTA input; it does not require a pre-existing identification report.
+
+The relevant installed layout is:
 
 ```text
-AIP-Suite_20261028/
+AIP-Scope/
   AIP-Scope.exe
   docs/
+    AIP-Scope_User_Guide.pdf
+    AIP-Scope_User_Guide.pptx
   modules/
     AIP-MSRefine/
-      AIP-MSRefine.exe
-      AIP-MSRefine-Core.exe
     AIP-WES/
-      AIP-WES.exe
-      AIP-WES-Core.exe
     AIP-reID/
-      AIP-reID.exe
-      AIP-reID-Core.exe
 ```
 
-Additional runtime files are omitted from this overview. Preserve the complete extracted package. Closing the launcher does not stop analyses already running in module windows.
+Closing the launcher does not stop analyses already running in module windows.
 
 ## Run an analysis
 
@@ -95,7 +99,7 @@ In Core 0.5.1-ref2, the optimization option uses a bundled S3 reference profile 
 ### AIP-reID
 
 1. On **Data**, select one RAW `.d` acquisition and the protein FASTA database.
-2. On **External Software**, select the full path to **`diann.exe`** from the DIA-NN 2.3.2 installation.
+2. On **External Software**, select the full path to **`diann.exe`** from the DIA-NN 2.0 or newer installation.
 3. On **Setting**, choose a new output directory, thread count, inference device, and search parameters.
 4. Review **Summary**, validate the inputs, and start the search.
 5. Follow the stages on **Output**. On completion, **Results** displays the first-pass and final counts and provides access to the saved reports.
@@ -140,17 +144,17 @@ The configured service receives selected summary facts and conversation text. RA
 - **MSRefine:** quality scores summarize diagnostic metrics; they are not FDR estimates or additional identifications.
 - **WES:** candidate-window scores describe the fitted distribution and modeled coverage/load. A better score alone does not demonstrate an experimental identification gain. Review the recorded fit diagnostics.
 - **reID:** precursor and peptide counts use the selected precursor FDR threshold. Protein-group counts additionally require `PG.Q.Value <= 0.01`; separately labelled precursor counts apply this additional filter too. A net count increase is not the number of uniquely recovered precursors.
-- **Version and protocol matter:** saved results retain the version that produced them. The current desktop reID route uses one fresh first-pass search and differs from the frozen workflow used for the manuscript figures. Exact reproduction of those figures has not been established for Core 0.2.2; a completed desktop run should be interpreted using its own inputs, parameters, and recorded results.
+- **Version and protocol matter:** saved results retain the version that produced them. The current desktop reID route uses one fresh first-pass search and differs from the frozen workflow used for the manuscript figures. Exact reproduction of those figures is not established by the current desktop release; a completed desktop run should be interpreted using its own inputs, parameters, and recorded results.
 
 ## Documentation and troubleshooting
 
-The [User guide (PDF)](https://github.com/BUAA-LiuLab/AIP-Scope/blob/main/AIP-Scope_User_Guide.pdf) provides illustrated usage instructions. Consult the release notes and module quick-start files for version-specific changes; individual interface updates may postdate guide screenshots.
+The [User guide (PDF)](https://github.com/BUAA-LiuLab/AIP-Scope/blob/main/AIP-Scope_User_Guide.pdf) provides illustrated usage instructions. Consult the release notes and module quick-start files for version-specific changes; the guide includes installation, downloads, and a demo-based workflow for each module.
 
 | Situation | What to check |
 | --- | --- |
-| A module does not open | Confirm that the complete package was extracted and its runtime folders remain beside the executables. |
+| A module does not open | Repair or reinstall the complete package and keep its runtime folders beside the executables. |
 | The RAW and report do not match | Select the report for the same acquisition and inspect its run names and required columns. |
-| reID cannot locate DIA-NN | Select the actual `diann.exe` file from a complete DIA-NN 2.3.2 installation. |
+| reID cannot locate DIA-NN | Select the actual `diann.exe` file from a complete DIA-NN 2.0 or newer installation. |
 | A saved result opens without figures | Keep its companion output folders together and check relocated artifact paths. |
 | A search stops with a path-length error | Use a shorter local output path and start a fresh run in a new directory. |
 | Results Q&A is unavailable | Configure the model service and test the connection in Model settings. |
@@ -160,3 +164,25 @@ For help, open an [issue](https://github.com/BUAA-LiuLab/AIP-Scope/issues) with 
 ## Third-party components
 
 The application packages contain third-party runtime components. Their license notices are retained with the distribution. DIA-NN is obtained separately and is governed by its own terms. This README does not assign an open-source license to the AIP applications.
+
+## reID output revision
+
+GUI 0.2.4 / Core 0.2.5.
+
+DIA-NN 2.0 or newer is accepted by version and actual execution checks. Native prediction/conversion and schema checks passed for 2.0.2, 2.1.0, 2.2.0, 2.3.2, 2.5.0. This does not assert identical scientific results across DIA-NN versions. Use the selected DIA-NN to produce and convert its own library. Unknown options, invalid output schemas and incomplete execution are errors.
+
+Completed reID searches retain the complete predicted library in two formats
+under `results/prediction`, the full-library first-pass DIA-NN output and the
+final DIA-NN output. Generated HALF first-pass output folders are not delivered.
+`Provenance`, `run_provenance.json`, protocol and completed intermediate folders
+are not retained in successful analysis output. Failed or cancelled searches
+retain partial artifacts for inspection. `result.json` remains the GUI entry.
+Scientific counts, recorded validation fields and frozen models are unchanged.
+Paths embedded in original scientific records are historical, not active links.
+
+The recorded paper232 run1936 demonstration originally used FULL and two HALF
+first-pass searches. Its minimal delivery supplies source_0 FULL and the final
+output; omitting HALF files does not change how that historical result was
+produced or claim reproduction by the ordinary desktop full-first-pass route.
+No RAW search was repeated for this packaging revision. Small synthetic FASTA
+prediction/conversion checks are separate from the historical demonstration.
