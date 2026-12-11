@@ -2,7 +2,7 @@
 
 **An integrated Windows workspace for mass-spectrometry data assessment, DIA-PASEF isolation-window evaluation, and precursor re-identification.**
 
-[Software releases](https://github.com/BUAA-LiuLab/AIP-Scope/releases) · [User guide (PDF)](https://github.com/BUAA-LiuLab/AIP-Scope/blob/main/AIP-Scope_User_Guide.pdf) · [Report an issue](https://github.com/BUAA-LiuLab/AIP-Scope/issues)
+[Download for Windows](https://github.com/BUAA-LiuLab/AIP-Scope/releases/latest/download/AIP-Scope_Setup_v1.0.exe) · [Latest release](https://github.com/BUAA-LiuLab/AIP-Scope/releases/latest) · [User guide (PDF)](AIP-Scope_User_Guide.pdf) · [Editable guide (PPTX)](AIP-Scope_User_Guide.pptx) · [Report an issue](https://github.com/BUAA-LiuLab/AIP-Scope/issues)
 
 AIP-Scope brings **AIP-MSRefine**, **AIP-WES**, and **AIP-reID** into one desktop workspace. Users can launch each module, inspect analysis outputs, and optionally ask questions about selected results through a configured model service.
 
@@ -20,9 +20,9 @@ This repository is intended for distributing the packaged Windows applications a
 
 | Component | Interface | Analysis Core |
 | --- | --- | --- |
-| AIP-Scope | 1.4.0 | — |
+| AIP-Scope | 1.4.2 | — |
 | AIP-MSRefine | 0.1.3 | 0.1.2 |
-| AIP-WES | 0.5.7 | 0.5.1-ref2 |
+| AIP-WES | 0.5.8 | 0.5.1-ref2 |
 | AIP-reID | 0.2.4 | 0.2.5 |
 
 Check the release notes for the versions included in the package you download.
@@ -34,14 +34,14 @@ Check the release notes for the versions included in the package you download.
 - **Writable local storage with sufficient free space.** RAW extraction, spectral-library prediction, and searches create intermediate files. Storage and memory requirements depend on the dataset.
 - **For new AIP-reID searches:** a complete **DIA-NN 2.0 or newer** installation, including its required vendor dependencies. Obtain DIA-NN from its [official project](https://github.com/vdemichev/DiaNN). Select `diann.exe` in AIP-reID; keep the installation's `timsdata.dll` and contaminant FASTA available.
 - **For GPU inference:** a compatible NVIDIA GPU and driver. CPU inference is also supported; select the device in AIP-reID settings.
-- **For optional Results Q&A:** an OpenAI-compatible model service configured with your own connection details. This service is not required to run the analysis modules or view saved results.
+- **For optional Results Q&A:** internet access to the default or custom model service.
 
 The current desktop data workflows support Bruker DIA-PASEF acquisitions. AIP-WES requires a fixed, repeating window scheme. Check the module instructions before using other acquisition types or report formats.
 
 ## Download and install
 
-1. Open [Software releases](https://github.com/BUAA-LiuLab/AIP-Scope/releases) and download **`AIP-Scope_Setup_v1.0.exe`**. Select the installer asset; GitHub's automatically generated source-code archives contain repository files.
-2. Optionally compare its SHA-256 checksum with `SHA256SUMS.txt`, then run the installer.
+1. Download the [Windows installer](https://github.com/BUAA-LiuLab/AIP-Scope/releases/latest/download/AIP-Scope_Setup_v1.0.exe).
+2. You can verify the installer with [SHA256SUMS.txt](https://github.com/BUAA-LiuLab/AIP-Scope/releases/latest/download/SHA256SUMS.txt) before running it.
 3. Follow the setup wizard. The default per-user location is `%LOCALAPPDATA%\Programs\AIP-Scope`; administrator privileges are not required. Setup creates a Start Menu entry; optionally select a desktop shortcut.
 4. Launch **AIP-Scope** from the Start Menu or desktop shortcut. Select **Launch module** to open AIP-MSRefine, AIP-WES, or AIP-reID.
 5. To remove the program, use Windows **Settings → Apps → Installed apps → AIP-Scope → Uninstall**, or the bundled uninstaller. Keep your analysis data and results in a separate working directory.
@@ -50,7 +50,13 @@ Installation includes all three modules and the required CPU/GPU runtime resourc
 
 ### Demo data
 
-Download the three module demo datasets from **iProX**: [https://www.iprox.cn/](https://www.iprox.cn/). **Project/accession number: ______. Dataset download link: ______.** These fields will be filled after data deposition. The software and demo-data downloads are separate.
+Open the [temporary iProX demo download](https://www.iprox.cn/page/SSV024.html;url=1796989878956lsDR) and enter password **`DaBX`**. Download and extract all three archives. Each archive contains one module demo.
+
+- `01_AIP-MSRefine.zip` contains the MSRefine example, including RAW data and identification results.
+- `02_AIP-WES.zip` contains the WES example, including RAW data and identification results.
+- `03_AIP-reID.zip` contains the reID example, including RAW data and FASTA.
+
+Each archive includes parameters and example outputs.
 
 The updated user guide begins each module workflow with its corresponding demo. Extract the complete demo folders, keep their original data, identification results, parameters and example outputs together, and update local paths after loading a parameter file. The reID demo uses RAW data and FASTA input; it does not require a pre-existing identification report.
 
@@ -79,7 +85,7 @@ Use a new output directory for each analysis. Keep Bruker `.d` folders intact, i
 ### AIP-MSRefine
 
 1. Select one or more supported `.d` folders in **Configuration**.
-2. Choose the identification-report format and the matching TSV export.
+2. Choose the identification-report format and the matching TSV export. For Spectronaut, use the same Normal Report schema as MSCohort. Select the columns in Appendix A of the user guide and save the preview with **Export Report…** as a tab-separated report.
 3. Set a new output directory and validate the inputs.
 4. Start the analysis and follow the execution log on **Run / Output**.
 5. Inspect metrics, tables, and figures on **Results**. Use **Open artifact** to view an original output externally.
@@ -130,7 +136,7 @@ Keep each result file with its companion figures, tables, reports, and subfolder
 
 ## Optional Results Q&A
 
-1. Open **Model settings** in AIP-Scope and configure the API base URL, model ID, and API key.
+1. Open **Agent / Results Q&A**. A fresh profile selects **Default API** and displays `AIP-Scope-Default`. To use your own model, choose **Model settings → Custom API** and enter your API base URL, model ID, and API key. Use **Test connection** and **Save profile**.
 2. Load a result on the corresponding module card.
 3. Select **Include in answers** for the results you want to discuss.
 4. Ask a question and inspect the selected evidence and source references.
@@ -157,7 +163,7 @@ The [User guide (PDF)](https://github.com/BUAA-LiuLab/AIP-Scope/blob/main/AIP-Sc
 | reID cannot locate DIA-NN | Select the actual `diann.exe` file from a complete DIA-NN 2.0 or newer installation. |
 | A saved result opens without figures | Keep its companion output folders together and check relocated artifact paths. |
 | A search stops with a path-length error | Use a shorter local output path and start a fresh run in a new directory. |
-| Results Q&A is unavailable | Configure the model service and test the connection in Model settings. |
+| Results Q&A is unavailable | Use **Test connection** in Model settings. Choose **Custom API** to switch services. |
 
 For help, open an [issue](https://github.com/BUAA-LiuLab/AIP-Scope/issues) with the module and version, Windows version, input/report format, relevant log message, and steps to reproduce the problem.
 
